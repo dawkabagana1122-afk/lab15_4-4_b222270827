@@ -113,4 +113,16 @@ class CalculatorTest {
     void percentOfNegative() {
         assertEquals(-50.0, calc.percentOf(-1, 2), 1e-9);
     }
+
+    @Test
+    @DisplayName("percentOf: a == b үед 100%")
+    void percentOfSameValueIsHundred() {
+        assertEquals(100.0, calc.percentOf(7, 7), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: a > b үед 100%-иас их")
+    void percentOfAboveHundred() {
+        assertEquals(150.0, calc.percentOf(3, 2), 1e-9);
+    }
 }
